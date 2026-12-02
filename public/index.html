@@ -17,16 +17,10 @@
                     <small>ASSET CONTROL</small>
                 </div>
             </div>
-            <nav>
-                <button class="active" data-view="dashboard">
-                    ▦ <span>Dashboard</span>
-                </button>
-                <button data-view="assets">
-                    ▣ <span>Asset register</span>
-                </button>
-                <button data-view="handovers">
-                    ⇄ <span>Handovers</span>
-                </button>
+            <nav aria-label="Main">
+                <button type="button" class="active" data-view="dashboard">▦ <span>Dashboard</span></button>
+                <button type="button" data-view="assets">▣ <span>Asset register</span></button>
+                <button type="button" data-view="handovers">⇄ <span>Handovers</span></button>
             </nav>
             <div class="sidebar-note">
                 <b>Club coordinator</b>
@@ -34,22 +28,17 @@
                 Manage custody with a clear audit trail.
             </div>
         </aside>
+
         <!-- MAIN CONTENT -->
         <main>
-            <!-- HEADER -->
             <header>
                 <div>
-                    <p class="eyebrow" id="breadcrumb">
-                        OVERVIEW
-                    </p>
-                    <h1 id="page-title">
-                        Good morning, Coordinator
-                    </h1>
+                    <p class="eyebrow" id="breadcrumb">OVERVIEW</p>
+                    <h1 id="page-title">Welcome, Coordinator</h1>
                 </div>
-                <button class="primary" id="quick-action">
-                    + New handover
-                </button>
+                <button type="button" class="primary" id="quick-action">+ New handover</button>
             </header>
+
             <!-- DASHBOARD -->
             <section id="dashboard" class="view active">
                 <div class="stats">
@@ -74,20 +63,19 @@
                         <span class="amber">Review today</span>
                     </article>
                 </div>
-                <!-- RECENT ACTIVITY -->
+
                 <section class="panel">
                     <div class="panel-head">
                         <div>
                             <h2>Recent activity</h2>
                             <p>Latest handover requests across clubs</p>
                         </div>
-                        <button class="text-btn" data-view="handovers">
-                            View all
-                        </button>
+                        <button type="button" class="text-btn" data-view="handovers">View all</button>
                     </div>
                     <div id="activity"></div>
                 </section>
             </section>
+
             <!-- ASSET REGISTER -->
             <section id="assets" class="view">
                 <div class="section-bar">
@@ -95,16 +83,11 @@
                         <h2>Asset register</h2>
                         <p>Everything your clubs own, in one place.</p>
                     </div>
-                    <button class="primary" id="add-asset">
-                        + Add asset
-                    </button>
+                    <button type="button" class="primary" id="add-asset">+ Add asset</button>
                 </div>
                 <div class="panel">
-                    <input
-                        class="search"
-                        id="asset-search"
-                        placeholder="Search by name, asset ID, location…"
-                    >
+                    <input class="search" id="asset-search" type="search" aria-label="Search assets"
+                           placeholder="Search by name, asset ID, location…">
                     <div class="table-wrap">
                         <table>
                             <thead>
@@ -115,6 +98,7 @@
                                     <th>Location</th>
                                     <th>Current holder</th>
                                     <th>Status</th>
+                                    <th></th>
                                 </tr>
                             </thead>
                             <tbody id="asset-list"></tbody>
@@ -122,6 +106,7 @@
                     </div>
                 </div>
             </section>
+
             <!-- HANDOVERS -->
             <section id="handovers" class="view">
                 <div class="section-bar">
@@ -129,12 +114,7 @@
                         <h2>Handover requests</h2>
                         <p>Approve transfers and keep a reliable record.</p>
                     </div>
-                    <button
-                        class="primary"
-                        data-action="new-handover"
-                    >
-                        + New handover
-                    </button>
+                    <button type="button" class="primary" data-action="new-handover">+ New handover</button>
                 </div>
                 <div class="panel">
                     <div class="table-wrap">
@@ -157,58 +137,32 @@
             </section>
         </main>
     </div>
+
     <!-- MODAL: ADD ASSET / NEW HANDOVER -->
-    <dialog id="modal">
-        <form method="dialog" id="modal-form">
-            <!-- MODAL HEADER -->
+    <dialog id="modal" aria-labelledby="modal-title">
+        <form id="modal-form" novalidate>
             <div class="modal-top">
                 <div>
-                    <p class="eyebrow" id="modal-kicker">
-                        CREATE
-                    </p>
+                    <p class="eyebrow" id="modal-kicker">CREATE</p>
                     <h2 id="modal-title"></h2>
                 </div>
-                <!-- CLOSE BUTTON -->
-                <button
-                    type="submit"
-                    class="close"
-                    value="cancel"
-                    formnovalidate
-                    aria-label="Close window"
-                >
-                    ×
-                </button>
+                <!-- type="button" so Enter never triggers "close" -->
+                <button type="button" class="close" id="modal-close" aria-label="Close window">×</button>
             </div>
-            <!-- DYNAMIC FORM FIELDS -->
+
             <div id="form-fields"></div>
-            <!-- ERROR MESSAGE -->
-            <p class="form-error" id="form-error"></p>
-            <!-- MODAL ACTIONS -->
+
+            <p class="form-error" id="form-error" role="alert"></p>
+
             <div class="form-actions">
-                <!-- CANCEL BUTTON -->
-                <button
-                    type="submit"
-                    value="cancel"
-                    class="secondary"
-                    formnovalidate
-                >
-                    Cancel
-                </button>
-                <!-- SAVE / SUBMIT BUTTON -->
-                <button
-                    type="submit"
-                    class="primary"
-                    id="submit-form"
-                    value="default"
-                >
-                    Save
-                </button>
+                <button type="button" class="secondary" id="modal-cancel">Cancel</button>
+                <button type="submit" class="primary" id="submit-form">Save</button>
             </div>
         </form>
     </dialog>
-    <!-- TOAST NOTIFICATION -->
-    <div id="toast"></div>
-    <!-- JAVASCRIPT -->
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
     <script src="app.js"></script>
 </body>
 </html>
