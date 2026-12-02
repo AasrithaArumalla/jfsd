@@ -86,7 +86,7 @@ nav button {
     text-align: left;
     padding: 12px;
     border-radius: 8px;
-    font: inherit;
+    font-family: inherit;
     font-size: 14px;
     transition: background .2s, color .2s;
 }
@@ -152,7 +152,9 @@ p {
     border: 0;
     border-radius: 8px;
     padding: 11px 16px;
-    font: 600 13px inherit;
+    font-family: inherit;   /* was: font: 600 13px inherit  (invalid, ignored) */
+    font-size: 13px;
+    font-weight: 600;
     cursor: pointer;
     transition: background .2s, transform .2s, opacity .2s;
 }
@@ -168,7 +170,7 @@ p {
     background: #edf1f6;
     color: #4e5e77;
 }
-.secondary:hover {
+.secondary:hover:not(:disabled) {
     background: #e1e7ef;
 }
 .text-btn {
@@ -278,6 +280,10 @@ p {
     color: #345bbc;
     background: #eaf0ff;
 }
+.tag.rejected {            /* new status, reuses --red */
+    color: var(--red);
+    background: #fbeaea;
+}
 table {
     width: 100%;
     border-collapse: collapse;
@@ -304,6 +310,12 @@ tbody tr:hover {
 tr:last-child td {
     border-bottom: 0;
 }
+.row-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    white-space: nowrap;
+}
 .asset-name {
     font-weight: 650;
 }
@@ -318,7 +330,8 @@ tr:last-child td {
     border-radius: 7px;
     padding: 11px 13px;
     margin-bottom: 14px;
-    font: 13px inherit;
+    font-family: inherit;   /* was: font: 13px inherit (invalid) */
+    font-size: 13px;
     outline-color: var(--blue);
 }
 .approve {
@@ -386,10 +399,15 @@ dialog form {
     border: 1px solid #d9e0e9;
     border-radius: 7px;
     padding: 10px;
-    font: 13px inherit;
+    font-family: inherit;   /* was: font: 13px inherit (invalid) */
+    font-size: 13px;
     color: var(--ink);
     width: 100%;
     background: white;
+}
+.field input[readonly] {
+    background: var(--pale);
+    color: var(--muted);
 }
 .field input:focus,
 .field select:focus,
@@ -431,10 +449,16 @@ dialog form {
     transition: .25s;
     box-shadow: 0 10px 25px #0c193a38;
     z-index: 1000;
+    pointer-events: none;
 }
 #toast.show {
     transform: translateY(0);
     opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
 }
 @media(max-width: 1100px) {
     main {
